@@ -1,0 +1,64 @@
+:root{
+	--bg-1: #ffeef6; /* rosa sakura */
+	--bg-2: #f0f8ff; /* azul suave */
+	--card:#fffefc;
+	--accent:#ffd0ea;
+	--accent-2:#ff8fc1;
+	--ink:#2a1f2f;
+	--halftone: rgba(42,31,47,0.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Nunito',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; color:var(--ink)}
+body{
+	background: radial-gradient(circle at 10% 20%, rgba(255,230,240,0.6) 0%, transparent 12%),
+				radial-gradient(circle at 90% 80%, rgba(230,245,255,0.6) 0%, transparent 14%),
+				linear-gradient(135deg,var(--bg-1) 0%, var(--bg-2) 60%);
+	display:flex;align-items:center;justify-content:center;padding:28px;
+	overflow-x:hidden;
+}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:36px;background:linear-gradient(90deg,#fff6fb,#fff);padding:12px 18px;border-radius:999px;box-shadow:0 10px 40px rgba(42,31,47,0.12);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);pointer-events:auto}
+
+
+/* efeito de meia-ton (halftone) por sobreposição */
+.page{width:100%;max-width:860px;position:relative}
+.page:before{
+	content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 10%, var(--halftone) 0, transparent 8%), radial-gradient(circle at 80% 90%, var(--halftone) 0, transparent 6%);opacity:1;pointer-events:none;border-radius:24px;mix-blend-mode:multiply
+}
+
+.card{
+	background: linear-gradient(180deg, rgba(255,255,255,0.95), var(--card));
+	border-radius:20px;padding:36px;box-shadow:0 18px 40px rgba(42,31,47,0.08), 0 2px 0 rgba(0,0,0,0.03) inset;
+	border:3px solid rgba(255,200,230,0.55);
+	text-align:center;position:relative;overflow:visible;
+}
+
+/* contorno estilo mangá ao redor do avatar */
+.avatar{width:160px;height:160px;border-radius:50%;object-fit:cover;border:10px solid #ffffff;border-bottom-color:var(--accent);box-shadow:0 8px 22px rgba(190,100,160,0.12);transform:translateY(-40px);position:relative}
+.avatar:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% + 20px);height:calc(100% + 20px);border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,0.6), 0 0 0 10px rgba(255,140,200,0.12);pointer-events:none}
+
+.name{font-family:'Pacifico',cursive;margin:10px 0 6px;font-size:40px;color:#3b1b2a;text-shadow:0 2px 0 rgba(255,255,255,0.8), 0 6px 18px rgba(255,110,185,0.08)}
+.name:before{content:'♡ ';margin-right:6px;color:var(--accent-2)}
+
+.intro{margin:8px auto 18px;line-height:1.6;max-width:720px;color:#4a3535;font-size:15.5px}
+
+.section{background:linear-gradient(90deg, rgba(255,240,250,0.6), rgba(245,250,255,0.6));padding:14px;border-radius:14px;margin:12px 0;border:1px dashed rgba(255,150,200,0.12)}
+.section h2{margin:0 0 6px;font-size:18px;color:#6b3b4e}
+.section p{margin:0;font-size:15px;color:#5b4343}
+
+.actions{margin-top:18px}
+.btn{background:linear-gradient(180deg,var(--accent-2),var(--accent));border:none;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(255,140,190,0.18);transition:transform .18s ease,box-shadow .18s ease}
+.btn:active{transform:translateY(2px)}
+.btn:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(255,140,190,0.22)}
+
+/* efeitos estilo "sparkle" discretos */
+.sparkle{position:absolute;width:8px;height:8px;background:linear-gradient(90deg,#fff,#ffd6f0);transform:rotate(25deg);border-radius:2px;box-shadow:0 6px 18px rgba(255,160,210,0.18)}
+
+@keyframes floaty{
+	0%{transform:translateY(0) rotate(0deg);opacity:1}
+	100%{transform:translateY(-30px) rotate(45deg);opacity:0}
+}
+
+@media (max-width:480px){.name{font-size:30px}.avatar{width:120px;height:120px;transform:translateY(-26px)}.card{padding:20px}}
+
